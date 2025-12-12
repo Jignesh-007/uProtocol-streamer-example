@@ -1,0 +1,18 @@
+[workspace]
+members = ["publisher_zenoh", "subscriber_someip", "common", "router"]
+resolver = "2"
+
+[workspace.dependencies]
+# uProtocol crates (replace versions with ones you use)
+#up-core = { git = "https://github.com/eclipse-uprotocol/up-core.git" }
+up-rust = { path = "LOCAL_PATH", features = ["communication", "test-util"] }
+#up-client = { git = "https://github.com/eclipse-uprotocol/up-client.git" }
+up-transport-zenoh = { path = "LOCAL_PATH" }
+up-transport-vsomeip = { path = "LOCAL_PATH" }
+up-streamer = { path = "LOCAL_PATH" }
+usubscription-static-file = { path = "LOCAL_PATH" }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+async-trait = "0.1"

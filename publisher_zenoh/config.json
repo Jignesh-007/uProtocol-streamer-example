@@ -1,0 +1,17 @@
+{
+  "listen": {
+    "endpoints": [
+      "tcp/0.0.0.0:7448"
+    ]
+  },
+  "metadata": {
+    "description": "uProtocol Zenoh publisher node",
+    "role": "publisher"
+  },
+  "mode": "peer",
+  "scouting": {
+    "multicast": {
+      "enabled": true
+    }
+  }
+}

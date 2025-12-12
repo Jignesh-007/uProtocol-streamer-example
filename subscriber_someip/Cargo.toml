@@ -1,0 +1,21 @@
+[package]
+name = "subscriber"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+#up-core-api.workspace = true
+#up-client.workspace = true
+up-rust.workspace = true
+up-transport-zenoh.workspace = true
+up-transport-vsomeip.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+common = { path = "../common" }
+async-trait.workspace = true
+
+[[bin]]
+name = "subscriber"
+path = "main.rs"
