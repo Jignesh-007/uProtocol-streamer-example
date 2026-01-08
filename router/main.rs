@@ -45,10 +45,11 @@ async fn main() -> Result<()> {
     );
     println!("Zenoh transport initialized.");
 
+    let authority = "Authority_Name".to_string();
     // Initialize vSOME/IP transport
     let someip = UPTransportVsomeip::new_with_config(
             uri.clone(),
-            &uri_authority.clone(),
+            &authority,
             &someip_cfg,
             None)
         .unwrap();

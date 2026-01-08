@@ -7,32 +7,10 @@
         "console" : "true",
         "file" : { "enable" : "true", "path" : "/tmp/vsomeip1.log" }
     },
-    "applications": [
+    "applications" : [
         {
-            "name": "subscriber",
-            "id": "0x1234"
-        }
-    ],
-    "clients" :
-    [
-        {
-            "service" : "0x1234",
-            "instance" : "0x5555",
-            "unreliable":"30508",
-            "events" :
-            [
-                {
-                    "event" : "0x8777",
-                    "is_field" : "false"
-                }
-            ],
-            "eventgroups" :
-            [
-                {
-                    "eventgroup" : "0x4455",
-                    "events" : "0x8777" 
-                }
-            ]
+            "name" : "uP_Someip",
+            "id" : "0x1001"
         }
     ],
     "service-discovery" :

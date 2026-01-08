@@ -36,11 +36,14 @@ async fn main() -> anyhow::Result<()> {
     let cfg = env::args().nth(1)
     .map(PathBuf::from)
     .unwrap_or_else(|| PathBuf::from("config.json"));
-    let uri_provider = StaticUriProvider::new("receiver", 0x11_ab14, 1);
-    let uri = uri_provider.get_resource_uri(0);
+    let uri_provider = StaticUriProvider::new("sender", 0x12_ab13, 1);
+    let source_filter = uri_provider.get_resource_uri(0x8001);
+    let subscriber = StaticUriProvider::new("receiver", 0x11_ab14, 1);
+    let subscriber_uri = subscriber.get_resource_uri(0);
 
     println!("cfg path = {}", cfg.display());
-    println!("Subscribing to URI: {:?}", uri.to_string());
+    println!("Subscribing to URI: {:?}", source_filter.to_string());
+    println!("Subscriber URI: {:?}", subscriber_uri.to_string());
 
     let msg_rx_rt = tokio::runtime::Builder::new_multi_thread()
         .thread_name("msg_rx")
@@ -48,15 +51,15 @@ async fn main() -> anyhow::Result<()> {
         .build()?;
 
     let transport = UPTransportVsomeip::new_with_config(
-            uri.clone(),
-            &uri_provider.get_authority().to_string(), 
+            subscriber_uri,
+            &subscriber.get_authority().to_string(), 
             &cfg, 
             None)
         .unwrap();
 
     transport
     .register_listener(
-        &uri, 
+        &source_filter, 
         None, 
         Arc::new(SubscriberListener(msg_rx_rt))
     )

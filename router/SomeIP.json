@@ -9,32 +9,10 @@
   },
   "applications" : [
     {
-      "name" : "uP_Someip",
-      "id" : "0x1234"
+      "name" : "router_Someip",
+      "id" : "0x1000"
     }
   ],
-    "services": [
-        {
-            "service": "0x1234",
-            "instance": "0x5555",
-            "unreliable":"30509",
-            "events" :
-            [
-                {
-                    "event" : "0x8777",
-                    "is_field" : "false",
-                    "update-cycle" : 1000
-                }
-            ],
-            "eventgroups" :
-            [
-                {
-                    "eventgroup" : "0x4455",
-                    "events" : "0x8777" 
-                }
-            ]
-        }
-    ],
   "service-discovery" :
   {
       "enable" : "true",
