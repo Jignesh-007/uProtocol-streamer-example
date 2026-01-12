@@ -5,12 +5,14 @@ resolver = "2"
 [workspace.dependencies]
 # uProtocol crates (replace versions with ones you use)
 #up-core = { git = "https://github.com/eclipse-uprotocol/up-core.git" }
-up-rust = { path = "LOCAL_PATH", features = ["communication", "test-util"] }
+up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "50786cdea500e825fe27131263e658582c0b5f79", features = ["communication", "test-util"] }
+#up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "1f9be30aa063c6b5754ff93ce40177cc19aa75ed", features = ["communication", "test-util"] }
+#up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "6d58d6e", features = ["communication", "test-util"] }
 #up-client = { git = "https://github.com/eclipse-uprotocol/up-client.git" }
-up-transport-zenoh = { path = "LOCAL_PATH" }
-up-transport-vsomeip = { path = "LOCAL_PATH" }
-up-streamer = { path = "LOCAL_PATH" }
-usubscription-static-file = { path = "LOCAL_PATH" }
+up-transport-zenoh = { git = "https://github.com/eclipse-uprotocol/up-transport-zenoh-rust.git", rev = "b222c3f89234f22c22ca27fff78da8fe6af930a5" }
+up-transport-vsomeip = { git = "https://github.com/ValtechMobility/up-transport-vsomeip-rust.git", branch = "main" }
+up-streamer = { git = "https://github.com/eclipse-uprotocol/up-streamer-rust.git", rev = "6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907" }
+usubscription-static-file = { git = "https://github.com/eclipse-uprotocol/up-streamer-rust.git", package = "usubscription-static-file", rev = "6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907" }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

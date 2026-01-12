@@ -711,23 +711,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "common",
- "serde",
- "serde_json",
- "tokio",
- "up-rust",
- "up-streamer",
- "up-transport-vsomeip",
- "up-transport-zenoh",
- "usubscription-static-file",
-]
-
-[[package]]
 name = "core-foundation"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1879,6 +1862,12 @@ dependencies = [
 
 [[package]]
 name = "mediatype"
+version = "0.19.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33746aadcb41349ec291e7f2f0a3aa6834d1d7c58066fb4b01f68efc4c4b7631"
+
+[[package]]
+name = "mediatype"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f490ea2ae935dd8ac89c472d4df28c7f6b87cc20767e1b21fd5ed6a16e7f61e4"
@@ -2629,7 +2618,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
- "up-rust",
+ "up-rust 0.8.1",
  "up-transport-zenoh",
 ]
 
@@ -2888,6 +2877,23 @@ dependencies = [
  "serde",
  "serde_derive",
  "unicode-ident",
+]
+
+[[package]]
+name = "router"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "common",
+ "serde",
+ "serde_json",
+ "tokio",
+ "up-rust 0.8.1",
+ "up-streamer",
+ "up-transport-vsomeip",
+ "up-transport-zenoh",
+ "usubscription-static-file",
 ]
 
 [[package]]
@@ -3515,7 +3521,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
- "up-rust",
+ "up-rust 0.8.1",
  "up-transport-vsomeip",
  "up-transport-zenoh",
 ]
@@ -3523,6 +3529,7 @@ dependencies = [
 [[package]]
 name = "subscription-cache"
 version = "0.1.0"
+source = "git+https://github.com/eclipse-uprotocol/up-streamer-rust.git?rev=6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907#6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907"
 dependencies = [
  "async-std",
  "async-trait",
@@ -3532,7 +3539,7 @@ dependencies = [
  "protobuf",
  "serde",
  "serde_json",
- "up-rust",
+ "up-rust 0.5.0",
  "uuid",
 ]
 
@@ -4054,11 +4061,51 @@ dependencies = [
 
 [[package]]
 name = "up-rust"
-version = "0.8.1"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "616da735a2c488128e67d5ce16113f4303c83a5dbeb7c281ae893da281df2a57"
 dependencies = [
  "async-trait",
  "bytes",
- "mediatype",
+ "mediatype 0.19.20",
+ "protobuf",
+ "protobuf-codegen",
+ "protoc-bin-vendored",
+ "rand 0.8.5",
+ "thiserror 1.0.69",
+ "tokio",
+ "tracing",
+ "uriparse",
+ "uuid-simd",
+]
+
+[[package]]
+name = "up-rust"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "19b7b24efd967be80a986389d75afc6c2407b62c635e4362ecf5fc9b48da19aa"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mediatype 0.20.0",
+ "protobuf",
+ "protobuf-codegen",
+ "protoc-bin-vendored",
+ "rand 0.9.2",
+ "regex",
+ "tracing",
+ "uriparse",
+ "uuid-simd",
+]
+
+[[package]]
+name = "up-rust"
+version = "0.8.1"
+source = "git+https://github.com/eclipse-uprotocol/up-rust.git?rev=50786cdea500e825fe27131263e658582c0b5f79#50786cdea500e825fe27131263e658582c0b5f79"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mediatype 0.20.0",
  "mockall",
  "protobuf",
  "protobuf-codegen",
@@ -4075,6 +4122,7 @@ dependencies = [
 [[package]]
 name = "up-streamer"
 version = "0.1.0"
+source = "git+https://github.com/eclipse-uprotocol/up-streamer-rust.git?rev=6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907#6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907"
 dependencies = [
  "async-trait",
  "env_logger 0.10.2",
@@ -4085,7 +4133,7 @@ dependencies = [
  "serde_json",
  "subscription-cache",
  "tokio",
- "up-rust",
+ "up-rust 0.5.0",
  "usubscription-static-file",
  "uuid",
 ]
@@ -4093,6 +4141,7 @@ dependencies = [
 [[package]]
 name = "up-transport-vsomeip"
 version = "0.4.1"
+source = "git+https://github.com/ValtechMobility/up-transport-vsomeip-rust.git?branch=main#3e277e835916b9428d8492ea1ae1383c5131bca6"
 dependencies = [
  "async-trait",
  "bimap",
@@ -4108,7 +4157,7 @@ dependencies = [
  "serde_json",
  "tempfile",
  "tokio",
- "up-rust",
+ "up-rust 0.5.0",
  "vsomeip-proc-macro",
  "vsomeip-sys",
 ]
@@ -4116,6 +4165,7 @@ dependencies = [
 [[package]]
 name = "up-transport-zenoh"
 version = "0.8.0"
+source = "git+https://github.com/eclipse-uprotocol/up-transport-zenoh-rust.git?rev=b222c3f89234f22c22ca27fff78da8fe6af930a5#b222c3f89234f22c22ca27fff78da8fe6af930a5"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4123,7 +4173,7 @@ dependencies = [
  "protobuf",
  "tokio",
  "tracing",
- "up-rust",
+ "up-rust 0.7.1",
  "zenoh",
 ]
 
@@ -4152,13 +4202,14 @@ dependencies = [
 [[package]]
 name = "usubscription-static-file"
 version = "0.1.0"
+source = "git+https://github.com/eclipse-uprotocol/up-streamer-rust.git?rev=6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907#6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907"
 dependencies = [
  "async-std",
  "async-trait",
  "log",
  "serde_json",
  "subscription-cache",
- "up-rust",
+ "up-rust 0.5.0",
 ]
 
 [[package]]
@@ -4251,6 +4302,7 @@ checksum = "5c3082ca00d5a5ef149bb8b555a72ae84c9c59f7250f013ac822ac2e49b19c64"
 [[package]]
 name = "vsomeip-proc-macro"
 version = "0.4.1"
+source = "git+https://github.com/ValtechMobility/up-transport-vsomeip-rust.git?branch=main#3e277e835916b9428d8492ea1ae1383c5131bca6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4261,6 +4313,7 @@ dependencies = [
 [[package]]
 name = "vsomeip-sys"
 version = "0.4.1"
+source = "git+https://github.com/ValtechMobility/up-transport-vsomeip-rust.git?branch=main#3e277e835916b9428d8492ea1ae1383c5131bca6"
 dependencies = [
  "autocxx",
  "autocxx-build",
