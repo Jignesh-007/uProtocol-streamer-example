@@ -5,16 +5,19 @@ resolver = "2"
 [workspace.dependencies]
 # uProtocol crates (replace versions with ones you use)
 #up-core = { git = "https://github.com/eclipse-uprotocol/up-core.git" }
-up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "50786cdea500e825fe27131263e658582c0b5f79", features = ["communication", "test-util"] }
+up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "07f4336e318c4c2647c4cbd91cb4e86a087aa59a", features = ["communication", "test-util"] }
 #up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "1f9be30aa063c6b5754ff93ce40177cc19aa75ed", features = ["communication", "test-util"] }
 #up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "6d58d6e", features = ["communication", "test-util"] }
 #up-client = { git = "https://github.com/eclipse-uprotocol/up-client.git" }
-up-transport-zenoh = { git = "https://github.com/eclipse-uprotocol/up-transport-zenoh-rust.git", rev = "b222c3f89234f22c22ca27fff78da8fe6af930a5" }
-up-transport-vsomeip = { git = "https://github.com/ValtechMobility/up-transport-vsomeip-rust.git", branch = "main" }
-up-streamer = { git = "https://github.com/eclipse-uprotocol/up-streamer-rust.git", rev = "6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907" }
-usubscription-static-file = { git = "https://github.com/eclipse-uprotocol/up-streamer-rust.git", package = "usubscription-static-file", rev = "6ad5d2583b544b78b4b68aa5b0a568dd5a8b7907" }
+up-transport-zenoh = { git = "https://github.com/eclipse-uprotocol/up-transport-zenoh-rust.git", rev = "e0094add0cef3f2e4419ecb0008e1b323a9fbc4b" }
+up-transport-vsomeip = { git = "https://github.com/eclipse-uprotocol/up-transport-vsomeip-rust.git", rev = "278ab26415559d6cb61f40facd21de822032cc83" }
+up-streamer = { git = "https://github.com/eclipse-uprotocol/up-streamer-rust.git", rev = "4e01e894513a1b7b23349de58d38ebd2faa1d83c" }
+usubscription-static-file = { git = "https://github.com/eclipse-uprotocol/up-streamer-rust.git", package = "usubscription-static-file", rev = "4e01e894513a1b7b23349de58d38ebd2faa1d83c" }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 anyhow = "1"
 async-trait = "0.1"
+
+[patch.crates-io]
+up-rust = { git = "https://github.com/eclipse-uprotocol/up-rust.git", rev = "07f4336e318c4c2647c4cbd91cb4e86a087aa59a" }

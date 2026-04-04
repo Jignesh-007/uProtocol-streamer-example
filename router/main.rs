@@ -67,12 +67,13 @@ async fn main() -> Result<()> {
         16,
         usub
     )
+    .await
     .expect("Failed to create UStreamer");
 
     streamer
-        .add_forwarding_rule(zenoh_endpoint.clone(), someip_endpoint.clone())
+        .add_route(zenoh_endpoint.clone(), someip_endpoint.clone())
         .await
-        .expect("Failed to add forwarding rule from Zenoh to SOME/IP");
+        .expect("Failed to add route from Zenoh to SOME/IP");
 
     /*streamer
         .add_forwarding_rule(someip_endpoint.clone(), zenoh_endpoint.clone())
